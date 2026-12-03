@@ -2,6 +2,7 @@ package comspring.restfulapim2.service;
 
 import comspring.restfulapim2.dto.UserCreateRequest;
 import comspring.restfulapim2.dto.UserResponse;
+import comspring.restfulapim2.dto.UserUpdateRequest;
 import org.springframework.data.domain.Page;
 
 import java.util.List;
@@ -18,4 +19,6 @@ public interface UserService {
     void deleteById(UUID id);
 
     UserResponse createUser(UserCreateRequest request);
+
+    UserResponse updateById(UUID id, UserUpdateRequest request);
 }

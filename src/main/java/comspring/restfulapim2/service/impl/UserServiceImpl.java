@@ -3,6 +3,7 @@ package comspring.restfulapim2.service.impl;
 import comspring.restfulapim2.domain.User;
 import comspring.restfulapim2.dto.UserCreateRequest;
 import comspring.restfulapim2.dto.UserResponse;
+import comspring.restfulapim2.dto.UserUpdateRequest;
 import comspring.restfulapim2.mapper.UserMapper;
 import comspring.restfulapim2.repository.UserRepository;
 import comspring.restfulapim2.service.UserService;
@@ -62,6 +63,14 @@ public class UserServiceImpl implements UserService {
     @Override
     public UserResponse createUser(UserCreateRequest request) {
 
+//        Validate conflicting username
+        //        Validate User already exist
+
+       repository.findByUsername(request.username()).ifPresent(
+               user -> {throw new ResponseStatusException(HttpStatus.CONFLICT, "User already exist");}
+       );
+
+
         if(repository.existsByEmail(request.email())){
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Email Already Exists");
         };
@@ -72,6 +81,22 @@ public class UserServiceImpl implements UserService {
         repository.save(newUser);
 
         return mapper.toUserResponse(newUser);
+
+    }
+
+    @Override
+    public UserResponse updateById(UUID id, UserUpdateRequest request) {
+
+
+
+        User updatedUser = repository.findById(id).orElseThrow( () -> new ResponseStatusException(HttpStatus.NOT_FOUND,"User not Found"));
+
+        updatedUser.setName(request.name());
+        updatedUser.setIsActive(request.isActive());
+
+        repository.save(updatedUser);
+
+        return mapper.toUserResponse(updatedUser);
 
     }
 

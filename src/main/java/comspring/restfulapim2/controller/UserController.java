@@ -4,6 +4,7 @@ package comspring.restfulapim2.controller;
 import comspring.restfulapim2.domain.User;
 import comspring.restfulapim2.dto.UserCreateRequest;
 import comspring.restfulapim2.dto.UserResponse;
+import comspring.restfulapim2.dto.UserUpdateRequest;
 import comspring.restfulapim2.service.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -46,10 +47,18 @@ public class UserController {
         return userService.createUser(request);
     }
 
-    @DeleteMapping
-    public void deleteById(UUID id){
+    @DeleteMapping("{id}")
+    public void deleteById(@PathVariable UUID id){
         userService.deleteById(id);
     }
 
+    @PatchMapping("{id}")
+    public UserResponse updateById(
+            @PathVariable UUID id,
+            @RequestBody UserUpdateRequest request
+            )
+    {
+        return userService.updateById(id, request);
+    }
 
 }
