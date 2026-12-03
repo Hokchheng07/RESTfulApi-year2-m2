@@ -47,8 +47,8 @@ public class UserController {
         return userService.createUser(request);
     }
 
-    @DeleteMapping
-    public void deleteById(UUID id){
+    @DeleteMapping("{id}")
+    public void deleteById(@PathVariable UUID id){
         userService.deleteById(id);
     }
 
