@@ -30,10 +30,17 @@ dependencies {
     testCompileOnly 'org.projectlombok:lombok'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
     testAnnotationProcessor 'org.projectlombok:lombok'
+
     // Source: https://mvnrepository.com/artifact/org.mapstruct/mapstruct
     annotationProcessor "org.mapstruct:mapstruct-processor:1.6.3"
     implementation("org.mapstruct:mapstruct:1.6.3")
     compileOnly("org.mapstruct:mapstruct:1.6.3")
+<<<<<<< HEAD
+=======
+
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-scalar:3.2.0'
+
+>>>>>>> Classwork
 }
 
 tasks.named('test') {
