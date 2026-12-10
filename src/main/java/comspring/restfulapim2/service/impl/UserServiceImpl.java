@@ -63,12 +63,16 @@ public class UserServiceImpl implements UserService {
     @Override
     public UserResponse createUser(UserCreateRequest request) {
 
-//        Validate conflicting username
+//         Validate conflicting username
         //        Validate User already exist
+        if (repository.checkUsername(request.username())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,"Username already exist");
+        }
 
-       repository.findByUsername(request.username()).ifPresent(
-               user -> {throw new ResponseStatusException(HttpStatus.CONFLICT, "User already exist");}
-       );
+
+//       repository.findByUsername(request.username()).ifPresent(
+//               user -> {throw new ResponseStatusException(HttpStatus.CONFLICT, "User already exist");}
+//       );
 
 
         if(repository.existsByEmail(request.email())){
